@@ -1,0 +1,16 @@
+services:
+  todo-nginx:
+    container_name: "todo-nginx"
+    build:
+      context: ./docker/nginx
+    depends_on:
+      - todo-app
+    ports:
+      - 80:80
+    volumes:
+      - ./:/src
+
+  todo-app:
+    container_name: "todo-app"
+    build:
+      context: ./docker/app
