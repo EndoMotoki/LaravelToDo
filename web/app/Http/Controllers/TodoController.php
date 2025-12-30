@@ -16,14 +16,10 @@ class TodoController extends Controller
 
     /**
      * タスクを新規登録
-     * @return void
      */
     public function create()
     {
-        Todo::create([
-            'title' => 'test',
-            'is_done' => 0,
-        ]);
+        return view('todos.edit');
     }
 
     /**
@@ -31,9 +27,6 @@ class TodoController extends Controller
      */
     public function edit($id)
     {
-//        Todo::where('id',$request->id)
-//            ->update(['title' => $request->title]);
-
         $todos = Todo::find($id);
 
         return view('todos.edit', ['todos' => $todos]);
@@ -54,11 +47,31 @@ class TodoController extends Controller
         return redirect('/todos');
     }
 
+    /**
+     * タスク削除
+     * @param $id
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
     public function delete($id)
     {
         $todos = Todo::find($id);
         $todos->delete();
 
         return redirect('/todos');
+    }
+
+    /**
+     * タスク追加
+     */
+    public function add(Request $request)
+    {
+        $todos = new Todo();
+        $todos->title = $request->title;
+        $todos->due_date = $request->due_date;
+
+        $todos->save();
+
+        return redirect('/todos');
+
     }
 }

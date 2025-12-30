@@ -8,7 +8,7 @@
 <body>
 <h2>Todoリスト</h2>
 
-<h3>＋ Todoタスクを追加</h3>
+<a href="/todos/create">追加</a>
 
 @foreach($todos as $value)
     <div>

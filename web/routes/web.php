@@ -24,4 +24,4 @@ Route::post('/todos/update/{id}',[TodoController::class,'update'])->name('todos.
 Route::post('/todos/delete/{id}',[TodoController::class,'delete'])->name('todos.delete');
 
 // タスク作成
-//Route::post('/')
+Route::post('/todos/add',[TodoController::class,'add'])->name('todos.add');
